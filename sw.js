@@ -1,4 +1,4 @@
-const CACHE_NAME = 'media-hub-v1';
+const CACHE_NAME = 'media-hub-v2';
 const APP_SHELL = [
   './',
   './index.html',
