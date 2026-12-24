@@ -65,7 +65,7 @@
 
         <div class="weather-main">
           <div id="weather-icon" class="weather-icon-wrap" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="60" height="60">
+            <svg viewBox="0 0 64 64" width="56" height="56">
               <circle cx="32" cy="32" r="14" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="3" stroke-dasharray="6 5" />
             </svg>
           </div>
@@ -92,10 +92,10 @@
         </div>
       </section>
 
-      <!-- Kitchen / Media Countdown Timer Card -->
+      <!-- Kitchen / Media / Pomodoro Countdown Timer Card -->
       <section id="timer-card" class="glass-card timer-card" aria-label="Countdown Timer">
         <div class="timer-header">
-          <span class="meta-label">Timer</span>
+          <span id="timer-title" class="meta-label">Timer</span>
           <span id="timer-state" class="pill-badge timer-state-badge">Ready</span>
         </div>
 
@@ -105,11 +105,16 @@
 
         <div id="timer-display" class="timer-display" aria-live="polite">10:00</div>
 
-        <div class="timer-presets" role="group" aria-label="Timer presets">
+        <div id="timer-presets-normal" class="timer-presets" role="group" aria-label="Timer presets">
           <button type="button" class="preset-btn" data-seconds="300">5m</button>
           <button type="button" class="preset-btn is-active" data-seconds="600">10m</button>
           <button type="button" class="preset-btn" data-seconds="900">15m</button>
           <button type="button" class="preset-btn" data-seconds="1800">30m</button>
+        </div>
+
+        <div id="timer-presets-pomodoro" class="timer-presets timer-presets-pomodoro" role="group" aria-label="Pomodoro phases" hidden>
+          <button type="button" class="preset-btn pomodoro-phase-btn is-active" data-phase="focus" data-seconds="1500">Focus 25m</button>
+          <button type="button" class="preset-btn pomodoro-phase-btn" data-phase="break" data-seconds="300">Break 5m</button>
         </div>
 
         <div class="timer-controls">
@@ -122,17 +127,82 @@
     <!-- Right Media Launcher Panel -->
     <section class="media-panel" aria-label="Media Apps">
       <header class="media-topbar">
-        <div class="brand-lockup">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <h1 class="hub-title">Media Hub</h1>
-          <span class="hub-subtitle">Smart Display</span>
+        <div class="topbar-left">
+          <div class="brand-lockup">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <h1 class="hub-title">Media Hub</h1>
+          </div>
+          <div id="launch-status" class="status-pill" aria-live="polite">
+            <span class="status-indicator" aria-hidden="true"></span>
+            <span id="launch-status-text">Ready</span>
+          </div>
         </div>
-        <div id="launch-status" class="status-pill" aria-live="polite">
-          <span class="status-indicator" aria-hidden="true"></span>
-          <span id="launch-status-text">Ready to launch</span>
+
+        <div class="topbar-controls">
+          <button
+            id="focus-mode-toggle"
+            type="button"
+            class="focus-toggle-btn"
+            role="switch"
+            aria-checked="false"
+            aria-label="Toggle Desk Focus Mode Pomodoro timer"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="4" />
+              <line x1="12" y1="3" x2="12" y2="5" />
+            </svg>
+            <span id="focus-mode-label">Focus Mode</span>
+          </button>
+
+          <div id="voice-lang-toggle" class="lang-toggle" role="group" aria-label="Voice recognition language">
+            <button type="button" class="lang-btn is-active" data-lang="en-US" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="fi-FI" aria-pressed="false">FI</button>
+          </div>
+
+          <button
+            id="settings-btn"
+            type="button"
+            class="settings-btn"
+            aria-label="Voice and AI Settings"
+            title="Voice & AI Settings"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span id="settings-key-dot" class="settings-key-dot" hidden aria-hidden="true"></span>
+          </button>
         </div>
       </header>
 
+      <!-- Voice Assistant Bar -->
+      <section id="voice-bar" class="glass-card voice-bar" aria-label="Voice Assistant">
+        <button id="voice-mic-btn" type="button" class="voice-mic-btn" aria-label="Tap to Speak">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" y1="19" x2="12" y2="23" />
+            <line x1="8" y1="23" x2="16" y2="23" />
+          </svg>
+          <span id="voice-mic-label">Tap to Speak</span>
+        </button>
+
+        <div id="voice-banner" class="voice-banner" aria-live="polite">
+          <div class="voice-waves" aria-hidden="true">
+            <span class="voice-wave-bar"></span>
+            <span class="voice-wave-bar"></span>
+            <span class="voice-wave-bar"></span>
+            <span class="voice-wave-bar"></span>
+          </div>
+          <div class="voice-text-col">
+            <div id="voice-heard" class="voice-heard">Voice Assistant Ready</div>
+            <div id="voice-reply" class="voice-reply">Try: "Open Netflix", "Set a timer for 10 minutes", "Night mode"</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2x3 Media Launcher Grid -->
       <div class="media-grid">
         <!-- Netflix -->
         <button
@@ -145,13 +215,13 @@
         >
           <span class="tile-glow" aria-hidden="true"></span>
           <span class="tile-corner-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="7" y1="17" x2="17" y2="7" />
               <polyline points="8 7 17 7 17 16" />
             </svg>
           </span>
           <span class="tile-icon-badge" aria-hidden="true">
-            <svg viewBox="0 0 48 48" width="54" height="54">
+            <svg viewBox="0 0 48 48" width="46" height="46">
               <defs>
                 <linearGradient id="nfShade" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stop-color="#b20710" />
@@ -179,13 +249,13 @@
         >
           <span class="tile-glow" aria-hidden="true"></span>
           <span class="tile-corner-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="7" y1="17" x2="17" y2="7" />
               <polyline points="8 7 17 7 17 16" />
             </svg>
           </span>
           <span class="tile-icon-badge" aria-hidden="true">
-            <svg viewBox="0 0 48 48" width="58" height="58">
+            <svg viewBox="0 0 48 48" width="50" height="50">
               <rect x="4" y="10" width="40" height="28" rx="8.5" fill="#ff0000" />
               <polygon points="20,17.5 32.5,24 20,30.5" fill="#ffffff" />
             </svg>
@@ -206,13 +276,13 @@
         >
           <span class="tile-glow" aria-hidden="true"></span>
           <span class="tile-corner-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="7" y1="17" x2="17" y2="7" />
               <polyline points="8 7 17 7 17 16" />
             </svg>
           </span>
           <span class="tile-icon-badge" aria-hidden="true">
-            <svg viewBox="0 0 48 48" width="56" height="56">
+            <svg viewBox="0 0 48 48" width="48" height="48">
               <circle cx="24" cy="24" r="20" fill="#1db954" />
               <path d="M14.2 19.2c6.8-2 14.3-1.6 20.1 1.8" fill="none" stroke="#0b0d12" stroke-width="3.6" stroke-linecap="round" />
               <path d="M15.6 25.1c5.6-1.5 11.7-1.2 16.5 1.6" fill="none" stroke="#0b0d12" stroke-width="3.1" stroke-linecap="round" />
@@ -235,13 +305,13 @@
         >
           <span class="tile-glow" aria-hidden="true"></span>
           <span class="tile-corner-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="7" y1="17" x2="17" y2="7" />
               <polyline points="8 7 17 7 17 16" />
             </svg>
           </span>
           <span class="tile-icon-badge" aria-hidden="true">
-            <svg viewBox="0 0 48 48" width="56" height="56">
+            <svg viewBox="0 0 48 48" width="48" height="48">
               <defs>
                 <linearGradient id="yleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#00d2ff" />
@@ -270,13 +340,13 @@
         >
           <span class="tile-glow" aria-hidden="true"></span>
           <span class="tile-corner-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="7" y1="17" x2="17" y2="7" />
               <polyline points="8 7 17 7 17 16" />
             </svg>
           </span>
           <span class="tile-icon-badge" aria-hidden="true">
-            <svg viewBox="0 0 48 48" width="56" height="56">
+            <svg viewBox="0 0 48 48" width="48" height="48">
               <defs>
                 <linearGradient id="mtvGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#c084fc" />
@@ -306,13 +376,13 @@
         >
           <span class="tile-glow" aria-hidden="true"></span>
           <span class="tile-corner-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="7" y1="17" x2="17" y2="7" />
               <polyline points="8 7 17 7 17 16" />
             </svg>
           </span>
           <span class="tile-icon-badge" aria-hidden="true">
-            <svg viewBox="0 0 48 48" width="58" height="58">
+            <svg viewBox="0 0 48 48" width="50" height="50">
               <defs>
                 <linearGradient id="dpArc" x1="0%" y1="100%" x2="100%" y2="0%">
                   <stop offset="0%" stop-color="#0063e5" />
@@ -335,8 +405,153 @@
           <span class="tile-accent-bar" aria-hidden="true"></span>
         </button>
       </div>
+
+      <!-- Compact Quick Radio Strip -->
+      <section id="radio-strip" class="glass-card radio-strip" aria-label="Quick Radio">
+        <div class="radio-label">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
+            <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
+            <circle cx="12" cy="12" r="2" />
+            <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
+            <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" />
+          </svg>
+          <span id="radio-status-label">Radio</span>
+        </div>
+
+        <button
+          type="button"
+          class="radio-btn radio-yle"
+          data-station="Yle Radio Suomi"
+          data-stream="https://icecast.live.yle.fi/radio/YleRS/icecast.audio"
+          data-web="https://areena.yle.fi/radio"
+          data-type="audio"
+          aria-pressed="false"
+        >
+          <span class="radio-dot" aria-hidden="true"></span>
+          <span class="radio-name">Yle Radio Suomi</span>
+          <span class="radio-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+
+        <button
+          type="button"
+          class="radio-btn radio-rock"
+          data-station="Radio Rock"
+          data-stream="https://ms-live-radiorock.nm-elemental.nelonenmedia.fi/master.m3u8"
+          data-web="https://www.supla.fi/radiorock"
+          data-type="hls"
+          aria-pressed="false"
+        >
+          <span class="radio-dot" aria-hidden="true"></span>
+          <span class="radio-name">Radio Rock</span>
+          <span class="radio-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+
+        <button
+          type="button"
+          class="radio-btn radio-suomipop"
+          data-station="SuomiPop"
+          data-stream="https://ms-live-suomipop.nm-elemental.nelonenmedia.fi/master.m3u8"
+          data-web="https://www.supla.fi/suomipop"
+          data-type="hls"
+          aria-pressed="false"
+        >
+          <span class="radio-dot" aria-hidden="true"></span>
+          <span class="radio-name">SuomiPop</span>
+          <span class="radio-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+
+        <button
+          id="radio-stop-btn"
+          type="button"
+          class="radio-stop-btn"
+          aria-label="Stop radio"
+          title="Stop radio"
+          disabled
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="6" width="12" height="12" rx="2.5" />
+          </svg>
+        </button>
+
+        <audio id="radio-audio" preload="none"></audio>
+      </section>
     </section>
   </main>
+
+  <!-- Night Mode Dim Overlay -->
+  <div id="night-dim-overlay" class="night-dim-overlay" aria-hidden="true"></div>
+  <button id="night-exit-pill" type="button" class="night-exit-pill" hidden>Night Mode · Tap for Normal</button>
+
+  <!-- Optional AI Brain & Voice Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="settings-modal-title" class="modal-title">Voice &amp; AI Settings</h2>
+          <p class="modal-subtitle">Optional AI key stored locally on this iPad</p>
+        </div>
+        <button id="settings-close-btn" type="button" class="icon-btn modal-close-btn" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-section">
+        <span class="modal-label">AI Provider</span>
+        <div id="ai-provider-group" class="provider-group" role="group" aria-label="AI Provider">
+          <button type="button" class="provider-btn is-active" data-provider="gemini">Google Gemini</button>
+          <button type="button" class="provider-btn" data-provider="openai">OpenAI</button>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <label class="modal-label" for="ai-api-key">API Key (Optional)</label>
+        <div class="key-input-row">
+          <input
+            id="ai-api-key"
+            type="password"
+            class="modal-input"
+            placeholder="Paste Gemini or OpenAI API key…"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button id="ai-key-visibility" type="button" class="key-vis-btn" aria-label="Show API key">Show</button>
+        </div>
+        <p id="ai-key-status" class="modal-hint">No API key saved — built-in commands work without one.</p>
+      </div>
+
+      <form id="voice-test-form" class="modal-section">
+        <label class="modal-label" for="voice-test-input">Test a Voice Command</label>
+        <div class="key-input-row">
+          <input
+            id="voice-test-input"
+            type="text"
+            class="modal-input"
+            placeholder="e.g. Set a timer for 7 minutes"
+            autocomplete="off"
+          >
+          <button id="voice-test-submit" type="submit" class="test-run-btn">Run</button>
+        </div>
+      </form>
+
+      <div class="modal-cheatsheet">
+        <p class="cheatsheet-title">Built-in Commands (EN / FI)</p>
+        <ul class="cheatsheet-list">
+          <li><strong>Apps:</strong> "Open Netflix", "Avaa Spotify", "Yle Areena", "Katsomo", "Disney"</li>
+          <li><strong>Timer:</strong> "Set a timer for 5 minutes", "Aseta ajastin 10 minuuttia", "Pause / Start / Reset timer"</li>
+          <li><strong>Screen &amp; Focus:</strong> "Night mode" / "Dim screen", "Bright mode", "Focus mode"</li>
+        </ul>
+      </div>
+
+      <div class="modal-footer">
+        <button id="settings-clear-btn" type="button" class="control-btn secondary-btn modal-action-btn">Clear Key</button>
+        <button id="settings-save-btn" type="button" class="control-btn primary-btn modal-action-btn">Save Key</button>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
