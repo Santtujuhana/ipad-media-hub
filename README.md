@@ -8,7 +8,11 @@ An Echo Show-style single-page Progressive Web App (PWA) crafted for a **9.7-inc
 - **Left Status Panel**:
   - **Live 24-hour Clock**: `Europe/Helsinki` timezone with bilingual Finnish and English dates.
   - **Live Weather Widget**: Current temperature (`°C`), condition icon, daily High/Low, feels-like, and wind speed for **Laukaa, Finland** (`62.4167, 25.9500`) via the free [Open-Meteo API](https://open-meteo.com/) (no API key required). Cached in `localStorage` for instant load and offline resilience; auto-refreshes every 15 minutes.
-  - **Countdown Timer**: Quick `5m`, `10m`, `15m`, and `30m` presets with `Start`/`Pause`/`Reset`, progress bar, visual completion pulse, and gentle Web Audio chime.
+  - **Countdown Timer & Desk Focus Mode**: Quick `5m`, `10m`, `15m`, and `30m` presets with `Start`/`Pause`/`Reset`, progress bar, visual completion pulse, and gentle Web Audio chime. Toggle **Focus Mode** in the header to switch into a Pomodoro cycle (`25m Focus` / `5m Break`).
+- **Voice Assistant Bar & Optional AI Brain**:
+  - **Tap to Speak** microphone button using `webkitSpeechRecognition` / `SpeechRecognition` and `window.speechSynthesis`, with an **EN / FI** (`en-US` / `fi-FI`) language toggle pill and live heard/reply banner.
+  - **Built-in Commands (no API key needed)**: Open apps (`Netflix`, `YouTube`, `Spotify`, `Yle Areena`, `Katsomo`, `Disney+`), control the timer (`Set a timer for [X] minutes` / `Aseta ajastin [X] minuuttia`, `Pause`/`Start`/`Reset`), switch UI modes (`Night mode` / `Dim screen` / `Bright mode`), toggle `Focus mode`, and control radio stations.
+  - **Optional AI Settings Modal**: Save a Google Gemini or OpenAI API key locally in `localStorage` for short 1–2 sentence spoken answers to any other question, plus a text command tester.
 - **2×3 Media Launcher Grid**:
   - **Netflix** (`nflx://` → `https://netflix.com`)
   - **YouTube** (`youtube://` → `https://youtube.com`)
@@ -17,6 +21,8 @@ An Echo Show-style single-page Progressive Web App (PWA) crafted for a **9.7-inc
   - **MTV Katsomo** (`mtvkatsomo://` → `https://mtv.fi`)
   - **Disney+** (`disneyplus://` → `https://disneyplus.com`)
   - **Smart iOS App Fallback**: Tries the native app URL scheme first; if the browser stays visible after `1.5s`, automatically falls back to opening the web URL.
+- **Quick Radio Strip**:
+  - One-tap web audio streams (with web-player fallbacks) for **Yle Radio Suomi**, **Radio Rock**, and **SuomiPop**, plus a dedicated Stop button.
 - **iPadOS 16 PWA Ready**: Includes `apple-mobile-web-app-capable`, `black-translucent` status bar, viewport lock, opaque `180×180` PNG `apple-touch-icon`, `manifest.json`, and offline app-shell caching service worker (`sw.js`). Uses standard ES2020 JavaScript and CSS Grid/Flexbox compatible with iPadOS 16 Safari.
 
 ## Project Structure
